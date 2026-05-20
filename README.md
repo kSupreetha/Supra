@@ -1,36 +1,116 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Supra — Dark Glassmorphism SaaS Landing Page Template
+
+A premium, production-ready landing page template built for modern SaaS products. Dark glassmorphism aesthetic with smooth Framer Motion animations, a fully responsive layout, and clean component architecture you can customize in minutes.
+
+**Live demo:** https://modern-ui-template-chi.vercel.app
+
+---
+
+## Stack
+
+- **Next.js 16** (App Router)
+- **Tailwind CSS v4**
+- **shadcn/ui** (base-ui)
+- **Framer Motion**
+- **Lucide React**
+- **TypeScript**
+
+---
+
+## Sections
+
+| Section | Description |
+|---|---|
+| Navbar | Fixed, glass blur on scroll, mobile menu |
+| Hero | Animated orbs, shimmer headline, dashboard mockup, floating cards |
+| Logo Strip | Auto-scrolling marquee |
+| Stats | 4-column animated counters |
+| Features | 6-card grid with hover glows |
+| How It Works | 3-step flow with connector lines |
+| Pricing | Monthly / yearly toggle, 3 tiers |
+| Testimonials | 6-card grid |
+| FAQ | Accordion |
+| CTA | Full-width call to action |
+| Footer | 4-column links + social icons |
+
+---
 
 ## Getting Started
 
-First, run the development server:
-
 ```bash
+# Install dependencies
+npm install
+
+# Run dev server
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) to see the result.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+---
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Customization
 
-## Learn More
+### Brand colors
+Edit `app/globals.css` — the two gradient values used throughout:
 
-To learn more about Next.js, take a look at the following resources:
+```css
+/* Purple */
+#a855f7
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+/* Cyan */
+#06b6d4
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Content
+All text, stats, features, testimonials, pricing, and FAQ items live directly in each component file under `components/`. No CMS or config file needed — just edit the data arrays at the top of each file.
 
-## Deploy on Vercel
+### Rename the product
+Search and replace `Supra` across all files in `components/` and `app/` with your product name.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+---
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Project Structure
+
+```
+├── app/
+│   ├── globals.css          # Design tokens, glass utilities, keyframes
+│   ├── layout.tsx           # Root layout + metadata
+│   ├── page.tsx             # Page composition
+│   ├── icon.tsx             # Favicon (generated)
+│   └── opengraph-image.tsx  # OG image (generated)
+├── components/
+│   ├── ui/                  # shadcn/ui primitives (Button, Badge, Accordion, Card)
+│   ├── Navbar.tsx
+│   ├── Hero.tsx
+│   ├── LogoStrip.tsx
+│   ├── Stats.tsx
+│   ├── Features.tsx
+│   ├── HowItWorks.tsx
+│   ├── Pricing.tsx
+│   ├── Testimonials.tsx
+│   ├── FAQ.tsx
+│   ├── CTASection.tsx
+│   └── Footer.tsx
+└── lib/
+    └── utils.ts             # cn() helper
+```
+
+---
+
+## Deploy
+
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/kSupreetha/Supra)
+
+Or via CLI:
+
+```bash
+npm i -g vercel
+vercel --prod
+```
+
+---
+
+## License
+
+Commercial license included with purchase. You may use this template for unlimited personal and client projects. Redistribution or resale of the template itself is not permitted.
