@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useHireModal } from "@/context/HireModalContext";
+import { siteConfig } from "@/lib/config";
 
 const links = [
   { label: "About", href: "#about" },
@@ -34,10 +35,10 @@ export default function Navbar() {
         {/* Logo */}
         <a href="#" className="flex items-center gap-2 group">
           <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-purple-500 to-cyan-400 flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
-            <span className="text-white font-black text-sm">S</span>
+            <span className="text-white font-black text-sm">{siteConfig.initials}</span>
           </div>
           <span className="text-white font-bold text-xl tracking-tight">
-            <span className="gradient-text">Supreetha</span>
+            <span className="gradient-text">{siteConfig.name}</span>
           </span>
         </a>
 

@@ -5,6 +5,7 @@ import { ArrowRight, Mail } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { useHireModal } from "@/context/HireModalContext";
+import { siteConfig } from "@/lib/config";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 30 },
@@ -29,7 +30,7 @@ export default function Hero() {
       >
         <motion.div variants={fadeUp}>
           <Badge className="glass border-purple-500/30 text-purple-300 px-4 py-1.5 text-xs font-medium gap-1.5 rounded-full">
-            Available for freelance work
+            {siteConfig.availabilityBadge}
           </Badge>
         </motion.div>
 
@@ -37,17 +38,16 @@ export default function Hero() {
           variants={fadeUp}
           className="text-5xl sm:text-6xl md:text-7xl font-black leading-[1.05] tracking-tight text-white"
         >
-          Hi, I&apos;m Supreetha.
+          {siteConfig.heroHeadline}
           <br />
-          <span className="shimmer-text">I build things</span> people love.
+          <span className="shimmer-text">{siteConfig.heroTagline}</span> {siteConfig.heroTaglineSuffix}
         </motion.h1>
 
         <motion.p
           variants={fadeUp}
           className="max-w-2xl text-lg text-gray-400 leading-relaxed"
         >
-          Freelance developer &amp; designer crafting beautiful websites, web apps,
-          and mobile experiences — from first sketch to live product.
+          {siteConfig.heroBio}
         </motion.p>
 
         <motion.div variants={fadeUp} className="flex flex-wrap gap-4 justify-center mt-2">
@@ -86,11 +86,7 @@ export default function Hero() {
             <div className="ml-4 flex-1 h-6 glass rounded-md" />
           </div>
           <div className="p-6 grid grid-cols-3 gap-4">
-            {[
-              { label: "Web Apps", value: "React / Next.js", tag: "Frontend" },
-              { label: "Design", value: "Figma / Tailwind", tag: "UI/UX" },
-              { label: "Mobile", value: "React Native", tag: "Cross-platform" },
-            ].map((item) => (
+            {siteConfig.heroSkills.map((item) => (
               <div key={item.label} className="glass rounded-xl p-4">
                 <p className="text-xs text-gray-500 mb-1">{item.label}</p>
                 <p className="text-base font-bold text-white">{item.value}</p>
@@ -100,10 +96,10 @@ export default function Hero() {
             <div className="col-span-2 glass rounded-xl p-4 h-32 flex flex-col gap-2 justify-center">
               <p className="text-xs text-gray-500 font-mono">// my approach</p>
               <p className="text-sm text-gray-300 font-mono leading-relaxed">
-                clean code · great UX · on time
+                {siteConfig.heroApproach}
               </p>
               <div className="flex gap-2 mt-1">
-                {["TypeScript", "Node.js", "Supabase"].map((t) => (
+                {siteConfig.heroTechTags.map((t) => (
                   <span key={t} className="text-xs glass px-2 py-0.5 rounded-full text-purple-300">
                     {t}
                   </span>
@@ -112,9 +108,9 @@ export default function Hero() {
             </div>
             <div className="glass rounded-xl p-4 h-32 flex flex-col gap-2 justify-center items-center">
               <div className="w-12 h-12 rounded-full bg-gradient-to-br from-purple-500 to-cyan-400 mx-auto flex items-center justify-center text-white font-black text-lg">
-                S
+                {siteConfig.initials}
               </div>
-              <p className="text-xs text-center text-gray-400">Supreetha</p>
+              <p className="text-xs text-center text-gray-400">{siteConfig.name}</p>
             </div>
           </div>
         </div>

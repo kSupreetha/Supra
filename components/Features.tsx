@@ -1,58 +1,12 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Globe, Palette, Smartphone, Code2, Zap, HeartHandshake } from "lucide-react";
+import { Globe, Palette, Smartphone, Code2, Zap, HeartHandshake, type LucideIcon } from "lucide-react";
+import { siteConfig } from "@/lib/config";
 
-const services = [
-  {
-    icon: Globe,
-    title: "Web Development",
-    description:
-      "Full-stack web apps and websites built with React, Next.js, and Node.js. Fast, accessible, and built to scale.",
-    color: "from-purple-500 to-violet-500",
-    glow: "rgba(168,85,247,0.2)",
-  },
-  {
-    icon: Palette,
-    title: "UI/UX Design",
-    description:
-      "Clean, intuitive interfaces designed in Figma with a focus on real user experience — not just looks.",
-    color: "from-cyan-500 to-blue-500",
-    glow: "rgba(6,182,212,0.2)",
-  },
-  {
-    icon: Smartphone,
-    title: "Mobile Apps",
-    description:
-      "Cross-platform mobile apps with React Native — one codebase, iOS and Android, shipped fast.",
-    color: "from-pink-500 to-rose-500",
-    glow: "rgba(236,72,153,0.2)",
-  },
-  {
-    icon: Code2,
-    title: "Clean Code",
-    description:
-      "TypeScript-first, well-structured, and maintainable. Code you or your team can confidently build on.",
-    color: "from-emerald-500 to-teal-500",
-    glow: "rgba(16,185,129,0.2)",
-  },
-  {
-    icon: Zap,
-    title: "Performance",
-    description:
-      "Speed matters. Every project is optimized for Core Web Vitals, fast load times, and smooth interactions.",
-    color: "from-yellow-500 to-orange-500",
-    glow: "rgba(234,179,8,0.2)",
-  },
-  {
-    icon: HeartHandshake,
-    title: "Ongoing Support",
-    description:
-      "Launch is just the beginning. I offer retainer plans for updates, new features, and long-term partnership.",
-    color: "from-indigo-500 to-purple-500",
-    glow: "rgba(99,102,241,0.2)",
-  },
-];
+const icons: LucideIcon[] = [Globe, Palette, Smartphone, Code2, Zap, HeartHandshake];
+
+const services = siteConfig.services.map((s, i) => ({ ...s, icon: icons[i] }));
 
 export default function Features() {
   return (

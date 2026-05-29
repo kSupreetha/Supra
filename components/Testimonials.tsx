@@ -1,36 +1,9 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { siteConfig } from "@/lib/config";
 
-const testimonials = [
-  {
-    quote:
-      "Supreetha delivered our redesign ahead of schedule. The attention to detail and the quality of the UI was beyond what we expected. Highly recommend.",
-    name: "Ravi K.",
-    role: "Startup Founder",
-    initials: "RK",
-    color: "from-purple-500 to-violet-600",
-    stars: 5,
-  },
-  {
-    quote:
-      "Working with Supreetha was seamless. She understood our product vision quickly and translated it into a beautiful, functional app that our users love.",
-    name: "Meera S.",
-    role: "Product Manager",
-    initials: "MS",
-    color: "from-cyan-500 to-blue-600",
-    stars: 5,
-  },
-  {
-    quote:
-      "The mobile app she built for us is fast, polished, and exactly what we needed. Communication was great throughout the whole project.",
-    name: "Arjun T.",
-    role: "E-commerce Owner",
-    initials: "AT",
-    color: "from-pink-500 to-rose-600",
-    stars: 5,
-  },
-];
+const testimonials = siteConfig.testimonials;
 
 export default function Testimonials() {
   return (

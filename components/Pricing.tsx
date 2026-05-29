@@ -7,59 +7,7 @@ import { Badge } from "@/components/ui/badge";
 import { useHireModal } from "@/context/HireModalContext";
 import { siteConfig } from "@/lib/config";
 
-const plans = [
-  {
-    key: "starter" as const,
-    name: "Starter",
-    price: "From $500",
-    period: "per project",
-    description: "Perfect for landing pages, portfolio sites, or small web projects.",
-    features: [
-      "1–4 page website",
-      "Mobile responsive design",
-      "Basic SEO setup",
-      "1 round of revisions",
-      "2 weeks delivery",
-    ],
-    cta: "Get a quote",
-    featured: false,
-  },
-  {
-    key: "standard" as const,
-    name: "Standard",
-    price: "From $2,000",
-    period: "per project",
-    description: "For full web apps, design systems, or cross-platform mobile apps.",
-    features: [
-      "Full web app or mobile app",
-      "UI/UX design included",
-      "Authentication & database",
-      "3 rounds of revisions",
-      "4–8 weeks delivery",
-      "30-day post-launch support",
-    ],
-    cta: "Let's talk",
-    featured: true,
-    badge: "Most popular",
-  },
-  {
-    key: "retainer" as const,
-    name: "Retainer",
-    price: "From $800",
-    period: "per month",
-    description: "Ongoing partnership for updates, new features, and continuous improvement.",
-    features: [
-      "Up to 40 hours/month",
-      "New features & updates",
-      "Bug fixes & maintenance",
-      "Priority response",
-      "Monthly progress reports",
-      "Cancel anytime",
-    ],
-    cta: "Start a conversation",
-    featured: false,
-  },
-];
+const plans = siteConfig.plans;
 
 export default function Pricing() {
   const { open } = useHireModal();

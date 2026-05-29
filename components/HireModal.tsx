@@ -247,7 +247,7 @@ export default function HireModal() {
                     </div>
                     <h3 className="text-white font-bold text-lg">Message sent!</h3>
                     <p className="text-gray-400 text-sm max-w-xs">
-                      Your message has been delivered to Supreetha. Expect a reply within 24 hours.
+                      Your message has been delivered to {siteConfig.name}. Expect a reply within 24 hours.
                     </p>
                     <Button
                       onClick={close}

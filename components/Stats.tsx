@@ -2,13 +2,9 @@
 
 import { useEffect, useRef } from "react";
 import { motion, useInView, animate } from "framer-motion";
+import { siteConfig } from "@/lib/config";
 
-const stats = [
-  { value: "12K+", label: "Developers", sub: "building with Supra" },
-  { value: "99.9%", label: "Uptime", sub: "guaranteed SLA" },
-  { value: "4.9★", label: "Rating", sub: "across 2,400+ reviews" },
-  { value: "50ms", label: "Avg response", sub: "globally distributed" },
-];
+const stats = siteConfig.stats;
 
 function parseStat(value: string): { num: number; prefix: string; suffix: string } {
   const match = value.match(/^([^\d]*)(\d+(?:\.\d+)?)(.*)$/);

@@ -7,33 +7,9 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
+import { siteConfig } from "@/lib/config";
 
-const faqs = [
-  {
-    q: "How do we get started?",
-    a: "Just reach out — send me a message with a brief description of what you need. We'll schedule a free 30-minute discovery call to talk through your goals, timeline, and budget. No pressure, no commitment.",
-  },
-  {
-    q: "What's your typical turnaround time?",
-    a: "It depends on the project scope. A simple landing page takes about 1–2 weeks. A full web app or mobile app typically takes 4–8 weeks. I'll give you a realistic timeline upfront before we start.",
-  },
-  {
-    q: "Do you take on small or short projects?",
-    a: "Yes — landing pages, single features, bug fixes, or quick UI improvements are all welcome. If I'm not the right fit for something very small, I'll tell you upfront.",
-  },
-  {
-    q: "What does the payment process look like?",
-    a: "For project work, I take 50% upfront and 50% on delivery. For retainers, it's billed monthly at the start of each cycle. I invoice via bank transfer or PayPal.",
-  },
-  {
-    q: "Can you work with my existing team or codebase?",
-    a: "Absolutely. I'm comfortable jumping into an existing codebase and collaborating with in-house teams, designers, or other freelancers. I adapt to your workflow.",
-  },
-  {
-    q: "Do you offer post-launch support?",
-    a: "Standard projects include 30 days of post-launch support for bug fixes. For ongoing work — new features, updates, maintenance — my Retainer plan is the best fit.",
-  },
-];
+const faqs = siteConfig.faqs;
 
 export default function FAQ() {
   return (

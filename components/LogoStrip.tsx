@@ -1,8 +1,7 @@
+import { siteConfig } from "@/lib/config";
+
 export default function LogoStrip() {
-  const stack = [
-    "React", "Next.js", "TypeScript", "Tailwind CSS",
-    "Figma", "React Native", "Node.js", "Supabase", "Vercel", "Firebase",
-  ];
+  const stack = siteConfig.techStack;
 
   return (
     <section className="py-16 border-y border-white/5 overflow-hidden">

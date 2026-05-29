@@ -43,14 +43,14 @@ export default function Footer() {
           <div className="col-span-2 md:col-span-1">
             <a href="#" className="flex items-center gap-2 mb-4">
               <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-purple-500 to-cyan-400 flex items-center justify-center shadow-lg">
-                <span className="text-white font-black text-sm">S</span>
+                <span className="text-white font-black text-sm">{siteConfig.initials}</span>
               </div>
               <span className="text-white font-bold text-xl">
-                <span className="gradient-text">Supreetha</span>
+                <span className="gradient-text">{siteConfig.name}</span>
               </span>
             </a>
             <p className="text-gray-500 text-sm leading-relaxed mb-5">
-              Freelance developer &amp; designer building beautiful digital products.
+              {siteConfig.footerTagline}
             </p>
             <div className="flex gap-3">
               {socialLinks.map(({ icon: Icon, href, label }) => (
@@ -92,7 +92,7 @@ export default function Footer() {
 
         <div className="flex flex-col md:flex-row items-center justify-between gap-4 pt-8 border-t border-white/5">
           <p className="text-gray-600 text-sm">
-            © 2025 Supreetha. All rights reserved.
+            © {siteConfig.copyrightYear} {siteConfig.name}. All rights reserved.
           </p>
           <p className="text-gray-700 text-xs">
             Built with Next.js · Tailwind CSS · shadcn/ui
