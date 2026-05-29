@@ -1,8 +1,20 @@
-# Supra — Dark Glassmorphism SaaS Landing Page Template
+# Supra — Freelance Portfolio Template
 
-A premium, production-ready landing page template built for modern SaaS products. Dark glassmorphism aesthetic with smooth Framer Motion animations, a fully responsive layout, and clean component architecture you can customize in minutes.
+A dark, animated freelance portfolio template built with Next.js, Tailwind CSS, and Framer Motion. Present your services, collect client inquiries, and accept deposits — all customizable from a single config file.
 
 **Live demo:** https://modern-ui-template-chi.vercel.app
+
+---
+
+## Features
+
+- Animated hero, stats, services, testimonials, pricing, and FAQ sections
+- "Hire Me" modal with built-in contact form (Formspree)
+- Pricing cards with optional deposit payment links (Gumroad, Stripe, Razorpay, etc.)
+- Cursor spotlight effect
+- Dark glassmorphism UI with gradient accents
+- Fully responsive (mobile + desktop)
+- TypeScript + Tailwind CSS v4 + shadcn/ui
 
 ---
 
@@ -10,7 +22,7 @@ A premium, production-ready landing page template built for modern SaaS products
 
 - **Next.js 16** (App Router)
 - **Tailwind CSS v4**
-- **shadcn/ui** (base-ui)
+- **shadcn/ui**
 - **Framer Motion**
 - **Lucide React**
 - **TypeScript**
@@ -22,51 +34,115 @@ A premium, production-ready landing page template built for modern SaaS products
 | Section | Description |
 |---|---|
 | Navbar | Fixed, glass blur on scroll, mobile menu |
-| Hero | Animated orbs, shimmer headline, dashboard mockup, floating cards |
-| Logo Strip | Auto-scrolling marquee |
+| Hero | Animated headline, bio, skill cards |
+| Logo Strip | Auto-scrolling tech stack marquee |
 | Stats | 4-column animated counters |
-| Features | 6-card grid with hover glows |
-| How It Works | 3-step flow with connector lines |
-| Pricing | Monthly / yearly toggle, 3 tiers |
-| Testimonials | 6-card grid |
+| Services | 6-card grid with hover glows |
+| How It Works | 3-step process flow |
+| Pricing | 3 tiers with deposit payment buttons |
+| Testimonials | 3 client review cards |
 | FAQ | Accordion |
 | CTA | Full-width call to action |
-| Footer | 4-column links + social icons |
+| Footer | Links + social icons |
 
 ---
 
 ## Getting Started
 
+**Requirements:** Node.js 18+
+
 ```bash
-# Install dependencies
+# 1. Install dependencies
 npm install
 
-# Run dev server
+# 2. Start the dev server
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) to see the result.
+Open [http://localhost:3000](http://localhost:3000) to see it.
 
 ---
 
 ## Customization
 
-### Brand colors
-Edit `app/globals.css` — the two gradient values used throughout:
+**Everything lives in one file: `lib/config.ts`**
 
-```css
-/* Purple */
-#a855f7
+Open it and update your details — no need to touch any component files.
 
-/* Cyan */
-#06b6d4
+```ts
+export const siteConfig = {
+  // Your name shown in navbar, hero, footer
+  name: "Your Name",
+  initials: "YN",
+
+  // Hero section
+  heroHeadline: "Hi, I'm Your Name.",
+  heroBio: "Your one-line bio here.",
+
+  // Contact — create a free form at formspree.io
+  email: "you@example.com",
+  formspreeEndpoint: "https://formspree.io/f/YOUR_FORM_ID",
+
+  // Social links
+  social: {
+    github: "https://github.com/yourusername",
+    linkedin: "https://linkedin.com/in/yourusername",
+  },
+
+  // Deposit buttons on pricing cards — leave empty to hide
+  paymentLinks: {
+    starter:  "https://yourname.gumroad.com/l/starter",
+    standard: "https://yourname.gumroad.com/l/standard",
+    retainer: "https://yourname.gumroad.com/l/retainer",
+  },
+
+  // Edit stats, services, testimonials, faqs, and pricing plans below
+};
 ```
 
-### Content
-All text, stats, features, testimonials, pricing, and FAQ items live directly in each component file under `components/`. No CMS or config file needed — just edit the data arrays at the top of each file.
+### Brand colors
+Edit `app/globals.css` to change the two accent colors used throughout:
 
-### Rename the product
-Search and replace `Supra` across all files in `components/` and `app/` with your product name.
+```css
+/* Purple */  #a855f7
+/* Cyan */    #06b6d4
+```
+
+### Page title & meta description
+Edit the `metadata` object in `app/layout.tsx`.
+
+---
+
+## Setting up Formspree (contact form)
+
+1. Go to [formspree.io](https://formspree.io) and create a free account
+2. Create a new form — copy the endpoint URL (e.g. `https://formspree.io/f/abcdefgh`)
+3. Paste it into `formspreeEndpoint` in `lib/config.ts`
+
+Inquiries from the Hire Me modal will go straight to your email.
+
+---
+
+## Setting up payment links (deposit buttons)
+
+1. Create products on Gumroad, Stripe, Razorpay, or any payment provider
+2. Copy the product/checkout URLs
+3. Paste them into `paymentLinks` in `lib/config.ts`
+
+If a payment link is left empty, the deposit button for that plan is automatically hidden.
+
+---
+
+## Deploy
+
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/kSupreetha/Supra)
+
+Or manually:
+
+```bash
+npm i -g vercel
+vercel --prod
+```
 
 ---
 
@@ -74,13 +150,11 @@ Search and replace `Supra` across all files in `components/` and `app/` with you
 
 ```
 ├── app/
-│   ├── globals.css          # Design tokens, glass utilities, keyframes
-│   ├── layout.tsx           # Root layout + metadata
-│   ├── page.tsx             # Page composition
-│   ├── icon.tsx             # Favicon (generated)
-│   └── opengraph-image.tsx  # OG image (generated)
+│   ├── globals.css       # Design tokens, glass utilities, keyframes
+│   ├── layout.tsx        # Root layout + metadata
+│   └── page.tsx          # Page composition
 ├── components/
-│   ├── ui/                  # shadcn/ui primitives (Button, Badge, Accordion, Card)
+│   ├── ui/               # shadcn/ui primitives
 │   ├── Navbar.tsx
 │   ├── Hero.tsx
 │   ├── LogoStrip.tsx
@@ -91,22 +165,13 @@ Search and replace `Supra` across all files in `components/` and `app/` with you
 │   ├── Testimonials.tsx
 │   ├── FAQ.tsx
 │   ├── CTASection.tsx
-│   └── Footer.tsx
+│   ├── Footer.tsx
+│   ├── HireModal.tsx
+│   └── CursorSpotlight.tsx
+├── context/
+│   └── HireModalContext.tsx
 └── lib/
-    └── utils.ts             # cn() helper
-```
-
----
-
-## Deploy
-
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/kSupreetha/Supra)
-
-Or via CLI:
-
-```bash
-npm i -g vercel
-vercel --prod
+    └── config.ts         # ← Edit this to customize everything
 ```
 
 ---
