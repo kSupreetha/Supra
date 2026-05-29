@@ -1,8 +1,7 @@
-import { X, Code2, Link2 } from "lucide-react";
+import { Code2, Link2 } from "lucide-react";
 import { siteConfig } from "@/lib/config";
 
 const socialLinks = [
-  { icon: X, href: siteConfig.social.twitter, label: "Twitter" },
   { icon: Code2, href: siteConfig.social.github, label: "GitHub" },
   { icon: Link2, href: siteConfig.social.linkedin, label: "LinkedIn" },
 ];

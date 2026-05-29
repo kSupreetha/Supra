@@ -3,12 +3,12 @@
 
 export const siteConfig = {
   // ── Identity ────────────────────────────────────────────────────────────
-  name: "Supreetha",
+  name: "Supra",
   initials: "S",
   availabilityBadge: "Available for freelance work",
 
   // ── Hero ─────────────────────────────────────────────────────────────────
-  heroHeadline: "Hi, I'm Supreetha.",
+  heroHeadline: "Hi, I'm Supra.",
   heroTagline: "I build things",
   heroTaglineSuffix: "people love.",
   heroBio:
@@ -27,7 +27,6 @@ export const siteConfig = {
 
   // ── Social ───────────────────────────────────────────────────────────────
   social: {
-    twitter: "#",
     github: "https://github.com/kSupreetha",
     linkedin: "https://www.linkedin.com/in/k-supreetha-924aab28b/",
   },
@@ -103,7 +102,7 @@ export const siteConfig = {
   testimonials: [
     {
       quote:
-        "Supreetha delivered our redesign ahead of schedule. The attention to detail and the quality of the UI was beyond what we expected. Highly recommend.",
+        "Supra delivered our redesign ahead of schedule. The attention to detail and the quality of the UI was beyond what we expected. Highly recommend.",
       name: "Ravi K.",
       role: "Startup Founder",
       initials: "RK",
@@ -112,7 +111,7 @@ export const siteConfig = {
     },
     {
       quote:
-        "Working with Supreetha was seamless. She understood our product vision quickly and translated it into a beautiful, functional app that our users love.",
+        "Working with Supra was seamless. She understood our product vision quickly and translated it into a beautiful, functional app that our users love.",
       name: "Meera S.",
       role: "Product Manager",
       initials: "MS",
