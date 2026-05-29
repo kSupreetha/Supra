@@ -10,28 +10,28 @@ import {
 
 const faqs = [
   {
-    q: "Do I need to be a developer to use Supra?",
-    a: "Supra is built for developers and technical teams. However, with our no-code integrations and pre-built components, even non-technical users can configure and customize their experience through our visual dashboard.",
+    q: "How do we get started?",
+    a: "Just reach out — send me a message with a brief description of what you need. We'll schedule a free 30-minute discovery call to talk through your goals, timeline, and budget. No pressure, no commitment.",
   },
   {
-    q: "Can I use this template for commercial projects?",
-    a: "Yes, absolutely. Your purchase includes a commercial license. You can use this template for unlimited client projects, SaaS products, and commercial applications.",
+    q: "What's your typical turnaround time?",
+    a: "It depends on the project scope. A simple landing page takes about 1–2 weeks. A full web app or mobile app typically takes 4–8 weeks. I'll give you a realistic timeline upfront before we start.",
   },
   {
-    q: "How does the 14-day trial work?",
-    a: "Start your Pro trial with no credit card required. You get full access to all Pro features for 14 days. At the end of the trial, choose to subscribe or your account downgrades to Starter automatically.",
+    q: "Do you take on small or short projects?",
+    a: "Yes — landing pages, single features, bug fixes, or quick UI improvements are all welcome. If I'm not the right fit for something very small, I'll tell you upfront.",
   },
   {
-    q: "Is there a one-time purchase option?",
-    a: "We offer a lifetime deal periodically during special promotions. Subscribe to our newsletter to be the first to know when we run our next lifetime offer.",
+    q: "What does the payment process look like?",
+    a: "For project work, I take 50% upfront and 50% on delivery. For retainers, it's billed monthly at the start of each cycle. I invoice via bank transfer or PayPal.",
   },
   {
-    q: "What frameworks does Supra support?",
-    a: "This template is built with Next.js 15, Tailwind CSS v4, and shadcn/ui. It works perfectly with Vercel, Netlify, and any Node.js hosting. We're actively building versions for SvelteKit and Astro.",
+    q: "Can you work with my existing team or codebase?",
+    a: "Absolutely. I'm comfortable jumping into an existing codebase and collaborating with in-house teams, designers, or other freelancers. I adapt to your workflow.",
   },
   {
-    q: "How do I get support?",
-    a: "Starter users have access to our community Discord with 3,000+ members. Pro and Enterprise customers get priority email support with guaranteed 24-hour response times. Enterprise includes a dedicated success manager.",
+    q: "Do you offer post-launch support?",
+    a: "Standard projects include 30 days of post-launch support for bug fixes. For ongoing work — new features, updates, maintenance — my Retainer plan is the best fit.",
   },
 ];
 
@@ -49,10 +49,10 @@ export default function FAQ() {
             FAQ
           </span>
           <h2 className="mt-3 text-4xl md:text-5xl font-black text-white leading-tight">
-            Got <span className="gradient-text">questions?</span>
+            Common <span className="gradient-text">questions</span>
           </h2>
           <p className="mt-4 text-gray-400">
-            Everything you need to know before getting started.
+            Everything you might want to know before reaching out.
           </p>
         </motion.div>
 

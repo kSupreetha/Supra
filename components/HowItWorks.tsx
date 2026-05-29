@@ -1,35 +1,35 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { UserPlus, Settings2, Rocket } from "lucide-react";
+import { MessageCircle, PenTool, Rocket } from "lucide-react";
 
 const steps = [
   {
-    icon: UserPlus,
+    icon: MessageCircle,
     step: "01",
-    title: "Create your account",
+    title: "Discovery Call",
     description:
-      "Sign up in seconds. No credit card required. Import your existing project or start from one of our production-ready templates.",
+      "We chat about your goals, timeline, and budget. No commitment required — just a conversation to see if we're a good fit.",
   },
   {
-    icon: Settings2,
+    icon: PenTool,
     step: "02",
-    title: "Configure & customize",
+    title: "Design & Build",
     description:
-      "Tailor every aspect to your brand. Set up your integrations, invite your team, and configure your workflows visually.",
+      "I design and develop your project iteratively, keeping you in the loop with regular updates and demos throughout.",
   },
   {
     icon: Rocket,
     step: "03",
-    title: "Launch with confidence",
+    title: "Launch & Support",
     description:
-      "One-click deploy to global edge. Monitor everything in real-time and iterate faster than ever before.",
+      "We go live together. I provide post-launch support to make sure everything runs smoothly, and I'm here for what comes next.",
   },
 ];
 
 export default function HowItWorks() {
   return (
-    <section id="how-it-works" className="py-24 px-6 relative overflow-hidden">
+    <section id="process" className="py-24 px-6 relative overflow-hidden">
       <div className="absolute left-1/2 top-0 -translate-x-1/2 w-px h-full bg-gradient-to-b from-transparent via-purple-500/20 to-transparent pointer-events-none" />
 
       <div className="max-w-7xl mx-auto">
@@ -40,16 +40,15 @@ export default function HowItWorks() {
           viewport={{ once: true }}
         >
           <span className="text-xs text-cyan-400 uppercase tracking-widest font-semibold">
-            How it works
+            My Process
           </span>
           <h2 className="mt-3 text-4xl md:text-5xl font-black text-white leading-tight">
-            Up and running in{" "}
-            <span className="gradient-text">minutes, not months</span>
+            How we go from{" "}
+            <span className="gradient-text">idea to shipped</span>
           </h2>
         </motion.div>
 
         <div className="grid md:grid-cols-3 gap-8 relative">
-          {/* Connector lines */}
           <div className="hidden md:block absolute top-12 left-1/3 right-1/3 h-px bg-gradient-to-r from-purple-500/40 via-cyan-500/40 to-purple-500/40" />
 
           {steps.map((s, i) => {
@@ -63,7 +62,6 @@ export default function HowItWorks() {
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: i * 0.15 }}
               >
-                {/* Step circle */}
                 <div className="relative mb-6">
                   <div className="w-24 h-24 rounded-full glass gradient-border flex items-center justify-center group">
                     <div className="w-14 h-14 rounded-full bg-gradient-to-br from-purple-600 to-cyan-500 flex items-center justify-center shadow-lg glow-purple">

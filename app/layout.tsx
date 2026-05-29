@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import CursorSpotlight from "@/components/CursorSpotlight";
+import { HireModalProvider } from "@/context/HireModalContext";
+import HireModal from "@/components/HireModal";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -13,10 +16,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://supra-ui.vercel.app"),
-  title: "Supra — Build Something Extraordinary",
+  title: "Supreetha — Freelance Developer & Designer",
   description:
-    "The modern SaaS landing page template with glassmorphism design, built with Next.js, Tailwind CSS, and shadcn/ui.",
+    "Freelance developer & designer crafting beautiful websites, web apps, and mobile experiences.",
 };
 
 export default function RootLayout({
@@ -29,7 +31,13 @@ export default function RootLayout({
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} dark`}
     >
-      <body className="min-h-screen flex flex-col">{children}</body>
+      <body className="min-h-screen flex flex-col">
+        <HireModalProvider>
+          <CursorSpotlight />
+          {children}
+          <HireModal />
+        </HireModalProvider>
+      </body>
     </html>
   );
 }

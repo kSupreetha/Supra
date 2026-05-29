@@ -1,12 +1,14 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { Menu, X, Zap } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { useHireModal } from "@/context/HireModalContext";
 
 const links = [
-  { label: "Features", href: "#features" },
-  { label: "How it works", href: "#how-it-works" },
+  { label: "About", href: "#about" },
+  { label: "Services", href: "#services" },
+  { label: "Process", href: "#process" },
   { label: "Pricing", href: "#pricing" },
   { label: "FAQ", href: "#faq" },
 ];
@@ -14,6 +16,7 @@ const links = [
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const { open } = useHireModal();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
@@ -31,10 +34,10 @@ export default function Navbar() {
         {/* Logo */}
         <a href="#" className="flex items-center gap-2 group">
           <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-purple-500 to-cyan-400 flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
-            <Zap className="w-4 h-4 text-white" strokeWidth={2.5} />
+            <span className="text-white font-black text-sm">S</span>
           </div>
           <span className="text-white font-bold text-xl tracking-tight">
-            <span className="gradient-text">Supra</span>
+            <span className="gradient-text">Supreetha</span>
           </span>
         </a>
 
@@ -54,16 +57,11 @@ export default function Navbar() {
 
         {/* CTA */}
         <div className="hidden md:flex items-center gap-3">
-          <a
-            href="#"
-            className="text-sm text-gray-400 hover:text-white transition-colors"
-          >
-            Sign in
-          </a>
           <Button
+            onClick={() => open()}
             className="bg-gradient-to-r from-purple-600 to-cyan-500 hover:from-purple-500 hover:to-cyan-400 text-white border-0 shadow-lg hover:shadow-purple-500/25 transition-all duration-300 text-sm font-medium px-5"
           >
-            Get started free
+            Hire Me
           </Button>
         </div>
 
@@ -90,8 +88,11 @@ export default function Navbar() {
               {l.label}
             </a>
           ))}
-          <Button className="bg-gradient-to-r from-purple-600 to-cyan-500 text-white border-0 text-sm w-full mt-1">
-            Get started free
+          <Button
+            onClick={() => { open(); setMobileOpen(false); }}
+            className="bg-gradient-to-r from-purple-600 to-cyan-500 text-white border-0 text-sm w-full mt-1"
+          >
+            Hire Me
           </Button>
         </div>
       )}
