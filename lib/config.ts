@@ -33,7 +33,7 @@ export const siteConfig = {
 
   // ── Payment links (Gumroad / Stripe / Razorpay / PayPal) ────────────────
   paymentLinks: {
-    starter: "",   // e.g. https://yourname.gumroad.com/l/starter
+    starter: "https://supreethak.gumroad.com/l/nlhym",
     standard: "",  // e.g. https://yourname.gumroad.com/l/standard
     retainer: "",  // e.g. https://yourname.gumroad.com/l/retainer
   },
